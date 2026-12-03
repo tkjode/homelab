@@ -219,7 +219,7 @@ variable "argocd-chart-version" {
 variable "cilium-chart-version" {
   description = "The helm chart semantic version number that installs Cilium CNI on the cluster at init time"
   type        = string
-  default     = "1.20.2"
+  default     = "1.20.5"
 }
 
 variable "letsencrypt-storage" {
