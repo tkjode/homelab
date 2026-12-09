@@ -89,6 +89,7 @@ resource "proxmox_virtual_environment_file" "worker-user-data-cloud-config" {
                       service-network         = var.service-network
                       kubernetes-version      = var.kubernetes-version
                       kubernetes-ca-crt       = tls_locally_signed_cert.kubernetes-ca.cert_pem
+                      storage-disk-uuid       = uuid()
                     }
                   )
   }
