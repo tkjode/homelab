@@ -20,10 +20,22 @@ fs_setup:
     filesystem: 'ext4'
     device: '/dev/sdb1'
     partition: auto
+    extra_opts: [ "-U", "${storage-disk-uuid}" ]
     overwrite: false
 mounts:
 - ["LABEL=longhorn0", /srv]
 write_files:
+  - path: /etc/systemd/system/static-sdb1.service
+    content: |
+      [Unit]
+      Description=Set Partition UUID to static value for Longhorn
+
+      [Service]
+      Type=oneshot
+      ExecStart=tune2fs -U ${storage-disk-uuid} /dev/sdb1
+
+      [Install]
+      WantedBy=multi-user.target
   - path: /etc/iscsi/initiatorname.iscsi
     content: |
       InitiatorName=iqn.2026-02.com.phalnet.regulus:${hostname}
@@ -62,6 +74,8 @@ packages:
   - net-tools
   - curl
 runcmd:
+  - systemctl daemon-reload && systemctl enable --now static-sdb1.service
+  - mount -a
   - curl -fsSL https://pkgs.k8s.io/core:/stable:/${kubernetes-version}/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
   - echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/${kubernetes-version}/deb/ /" | tee /etc/apt/sources.list.d/kubernetes.list
   - apt update && apt -y install kubelet kubeadm kubectl && apt-mark hold kubelet kubeadm kubectl
