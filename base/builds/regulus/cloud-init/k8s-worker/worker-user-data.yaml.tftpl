@@ -20,9 +20,10 @@ fs_setup:
     filesystem: 'ext4'
     device: '/dev/sdb1'
     partition: auto
+    extra_opts: [ "-U", "00031337-1337-1337-1337-3133731337fd" ]
     overwrite: false
 mounts:
-- ["LABEL=longhorn0", /srv]
+- ["UUID=00031337-1337-1337-1337-3133731337fd", /srv]
 write_files:
   - path: /etc/iscsi/initiatorname.iscsi
     content: |
