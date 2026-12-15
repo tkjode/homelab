@@ -1,0 +1,9 @@
+services:
+  pocket-tts:
+    image: k8bit/pocket-tts:latest
+    container_name: pocket-tts
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./voices:/voices
+      - ./data:/data
