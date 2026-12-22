@@ -2,6 +2,7 @@ services:
   pocket-tts:
     image: k8bit/pocket-tts:latest
     container_name: pocket-tts
+    restart: unless-stopped
     ports:
       - "8000:8000"
     volumes:
